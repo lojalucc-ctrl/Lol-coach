@@ -1,0 +1,97 @@
+{
+  "versao": "2026-08",
+  "rota": "JUNGLE",
+  "conceitos": [
+    {
+      "id": "jungle_pathing_eficiente",
+      "titulo": "Pathing eficiente (rota de camps)",
+      "categoria": "execucao",
+      "elo_relevante": [
+        "IRON",
+        "BRONZE",
+        "SILVER"
+      ],
+      "metricas_relacionadas": [
+        "csMin"
+      ],
+      "resumo": "A ordem em que os camps são limpos afeta diretamente quanto de XP e ouro o jungler acumula por minuto, além de determinar em quais rotas ele consegue gankar primeiro.",
+      "explicacao": "Um pathing ineficiente (voltar e repetir caminhos, deixar camps de alto valor por último sem motivo) atrasa o nível e os itens do jungler em relação ao jungler adversário, criando desvantagem que se acumula a partida inteira.",
+      "erro_comum": "Fazer sempre a mesma rota de camps independente da composição do time e da posição do jungler adversário.",
+      "como_treinar": "Praticar 2-3 rotas de pathing diferentes no modo prática e cronometrar o tempo até o nível 4, comparando eficiência.",
+      "nivel": 1
+    },
+    {
+      "id": "jungle_leitura_de_prioridade",
+      "titulo": "Gankar a rota com prioridade/necessidade certa",
+      "categoria": "tomada_de_decisao",
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM"
+      ],
+      "metricas_relacionadas": [
+        "killPart"
+      ],
+      "resumo": "Gankar a rota errada no momento errado desperdiça tempo de jungle e pode custar camps para o jungler adversário invadir.",
+      "explicacao": "O jungler eficiente lê quais rotas estão com wave favorável para gank (empurrada para o lado do inimigo), quais aliados têm CC disponível, e prioriza isso em vez de simplesmente gankar a rota que 'parece' mais fácil.",
+      "erro_comum": "Gankar uma rota que está com a wave no lugar errado (empurrada para o próprio lado), o que torna o gank quase impossível de dar certo.",
+      "como_treinar": "Antes de se comprometer com um gank, olhe a posição da wave na rota alvo — se estiver empurrada para o lado errado, considere outra rota ou esperar.",
+      "nivel": 2
+    },
+    {
+      "id": "jungle_controle_de_objetivos",
+      "titulo": "Controle de objetivos é a prioridade número um",
+      "categoria": "identidade_da_rota",
+      "elo_relevante": [
+        "BRONZE",
+        "SILVER",
+        "GOLD",
+        "PLATINUM"
+      ],
+      "metricas_relacionadas": [
+        "vision",
+        "killPart"
+      ],
+      "resumo": "O jungler é o principal responsável por decidir quando contestar ou ceder Arauto, Dragão e Barão — essa responsabilidade pesa mais que farm puro.",
+      "explicacao": "Diferente das rotas de lane, o valor do jungler não vem só de CS — vem de converter tempo de jungle em controle de objetivos que beneficiam o time inteiro. Um jungler com CS baixo mas excelente controle de objetivos ainda pode ser altamente impactante.",
+      "erro_comum": "Priorizar farmar a jungle inteira em vez de responder a uma janela de objetivo disponível (por exemplo, ignorar um Arauto livre para terminar de limpar camps).",
+      "como_treinar": "Sempre que um objetivo estiver prestes a nascer, avalie se vale mais a pena continuar farmando ou se posicionar para contestá-lo — objetivo geralmente vale mais que 1-2 camps.",
+      "nivel": 1
+    },
+    {
+      "id": "jungle_invasao_contra_invasao",
+      "titulo": "Ler invasões e contra-invasões",
+      "categoria": "tomada_de_decisao",
+      "elo_relevante": [
+        "GOLD",
+        "PLATINUM",
+        "EMERALD"
+      ],
+      "metricas_relacionadas": [
+        "deaths"
+      ],
+      "resumo": "Saber quando é seguro invadir a jungle adversária, e quando é provável que o time inimigo esteja esperando para contra-atacar.",
+      "explicacao": "Invasões bem-sucedidas roubam recursos e atrasam o jungler adversário, mas invasões mal avaliadas (sem visão, sem saber a posição do time inimigo) resultam em perder tempo e vida à toa, ou pior, uma morte precoce.",
+      "erro_comum": "Invadir a jungle adversária sem visão de onde estão os inimigos, arriscando um contra-gank de vários jogadores.",
+      "como_treinar": "Antes de invadir, confirme visão de pelo menos 2-3 inimigos em outro lugar do mapa, ou tenha um aliado cobrindo a entrada.",
+      "nivel": 4
+    },
+    {
+      "id": "jungle_tempo_de_respawn_camps",
+      "titulo": "Rastrear o respawn dos próprios camps pra otimizar a segunda volta",
+      "categoria": "planejamento",
+      "nivel": 3,
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM",
+        "EMERALD"
+      ],
+      "metricas_relacionadas": [],
+      "resumo": "Camps de jungle voltam a cada 2 minutos (buffs a cada 5) — saber exatamente quando cada um volta permite planejar a segunda rota de clear em vez de improvisar.",
+      "explicacao": "Depois da primeira rota de clear, um jungler eficiente já sabe de cabeça (ou olhando o timer) quando cada camp volta a ficar disponível, e planeja a segunda passada como uma rota otimizada — geralmente combinando com um gank ou controle de objetivo no caminho, em vez de repetir a mesma rota inicial. Isso é o que separa \"fazer jungle\" de \"ter controle de mapa real\".",
+      "erro_comum": "Voltar pra um camp que ainda não respawnou (perde tempo de rota) ou esquecer de um camp que já está disponível há muito tempo (perde ouro/XP à toa).",
+      "como_treinar": "Depois da rota inicial, escolha mentalmente os 2-3 próximos camps que vão respawnar primeiro e planeje uma rota que passe por eles combinada com pelo menos um objetivo de mapa (gank, visão, ou dragão/arauto)."
+    }
+  ]
+}

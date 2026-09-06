@@ -1,0 +1,98 @@
+{
+  "versao": "2026-08",
+  "rota": "UTILITY",
+  "conceitos": [
+    {
+      "id": "support_visao_responsabilidade",
+      "titulo": "Visão é a principal responsabilidade do suporte",
+      "categoria": "visao",
+      "elo_relevante": [
+        "IRON",
+        "BRONZE",
+        "SILVER"
+      ],
+      "metricas_relacionadas": [
+        "vision"
+      ],
+      "resumo": "O suporte é o jogador com maior orçamento e expectativa de controle de visão no mapa inteiro, não só na própria lane.",
+      "explicacao": "Além das wards básicas de lane, o suporte deve pensar em visão de rio, de jungle inimiga (perto de objetivos) e de flancos em teamfight. Pontuação de visão consistentemente baixa é um dos sinais mais claros de suporte abaixo do esperado para o elo.",
+      "erro_comum": "Colocar visão só reativamente (depois de já ter sido pego de surpresa), em vez de proativamente cobrir os pontos cegos do time.",
+      "como_treinar": "A cada vez que o item de controle de visão (Farsighted Alteration / trinket) estiver disponível, use-o imediatamente em vez de guardar — visão perdida no tempo não volta.",
+      "nivel": 2
+    },
+    {
+      "id": "support_protecao_vs_engajo",
+      "titulo": "Identificar seu papel: proteção ou engajo",
+      "categoria": "identidade_da_rota",
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM"
+      ],
+      "metricas_relacionadas": [
+        "killPart",
+        "deaths"
+      ],
+      "resumo": "Suportes se dividem entre 'engajadores' (iniciam lutas) e 'protetores' (mantêm o carry vivo) — jogar o papel errado do próprio campeão reduz muito o impacto.",
+      "explicacao": "Um suporte de engajo jogando de forma passiva desperdiça o kit ofensivo do campeão; um suporte de proteção jogando de forma agressiva demais se coloca em risco sem necessidade e deixa o carry desprotegido.",
+      "erro_comum": "Copiar o estilo de jogo de outro tipo de suporte, ignorando o que o próprio campeão faz de melhor.",
+      "como_treinar": "Identifique se o seu campeão de suporte é primariamente de engajo ou proteção, e ajuste o posicionamento em teamfight de acordo com esse papel.",
+      "nivel": 1
+    },
+    {
+      "id": "support_pressao_de_lane_sem_cs",
+      "titulo": "Gerar pressão de lane sem depender de CS",
+      "categoria": "identidade_da_rota",
+      "elo_relevante": [
+        "BRONZE",
+        "SILVER",
+        "GOLD"
+      ],
+      "metricas_relacionadas": [
+        "killPart",
+        "kda"
+      ],
+      "resumo": "Como o suporte normalmente não faz CS, seu valor de lane vem inteiramente de trades, poke, engajo e utilidade — não de dano de minion.",
+      "explicacao": "Isso muda completamente a forma de avaliar se uma lane está indo bem: o suporte deve medir seu impacto pela frequência de trades favoráveis e pela saúde do próprio atirador, não por uma métrica de farm que nem se aplica à rota.",
+      "erro_comum": "Ficar excessivamente passivo em lane só porque não tem CS para 'perder', desperdiçando janelas de trade favorável.",
+      "como_treinar": "Em cada fase de lane, procure ativamente por janelas de poke ou trade seguro, em vez de esperar passivamente pela ação do oponente.",
+      "nivel": 1
+    },
+    {
+      "id": "support_rotacao_ajuda_outras_rotas",
+      "titulo": "Rotacionar pra ajudar outras rotas quando a sua está estável",
+      "categoria": "planejamento",
+      "nivel": 3,
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM",
+        "EMERALD"
+      ],
+      "metricas_relacionadas": [
+        "vision",
+        "killPart"
+      ],
+      "resumo": "Se a rota de baixo está segura (sem risco de gank, wave sob controle), sair pra ajudar o mid ou dar visão de objetivo é uma das jogadas de maior impacto que um suporte pode fazer.",
+      "explicacao": "O suporte é, depois do jungler, a rota com mais liberdade pra sair da própria lane sem perder recurso (não depende de CS). Uma rotação bem cronometrada pra cima ajuda a fechar uma morte no mid, dá visão de objetivo antes da hora, ou reforça uma jogada do jungler — tudo isso vale mais pro jogo do que ficar parado numa rota de baixo já estabilizada.",
+      "erro_comum": "Ficar plantado na rota de baixo o jogo inteiro só porque \"é minha rota\", mesmo quando ela já está completamente segura e não precisa mais de presença ali.",
+      "como_treinar": "Depois que a rota de baixo estabilizar (sem pressão do time inimigo, visão posta), pergunte: essa rotação pro mid ou pro objetivo vale mais que ficar aqui? Na dúvida, uma ward bem colocada no caminho de rotação já ajuda."
+    },
+    {
+      "id": "support_shotcaller_leitura_de_teamfight",
+      "titulo": "Suporte como leitor de teamfight (quando engajar, quando recuar)",
+      "categoria": "tomada_de_decisao",
+      "nivel": 4,
+      "elo_relevante": [
+        "PLATINUM",
+        "EMERALD",
+        "DIAMOND"
+      ],
+      "metricas_relacionadas": [],
+      "resumo": "No late game, o suporte costuma ter a melhor visão do estado da luta (cooldowns, posicionamento inimigo) — usar essa informação pra decidir o momento do engajamento é uma responsabilidade que pesa mais que qualquer item.",
+      "explicacao": "Suportes de utilidade/controle (protection ou engage) frequentemente têm a iniciativa de começar ou recusar uma luta. Isso exige rastrear ultimates e feitiços de invocador chave do time inimigo, saber a composição de dano do próprio time, e reconhecer quando esperar 10-15 segundos por um cooldown específico muda o resultado da luta inteira.",
+      "erro_comum": "Engajar (ou permitir engajamento) numa teamfight sem saber se o carry principal do time inimigo ainda tem a ultimate disponível — isso costuma decidir a luta sozinho.",
+      "como_treinar": "Antes de cada luta de time relevante, faça um check mental rápido: quais ultimates/feitiços chave do time inimigo estão de cooldown agora? Só engaje com essa resposta em mente."
+    }
+  ]
+}

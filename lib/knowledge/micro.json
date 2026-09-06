@@ -1,0 +1,128 @@
+{
+  "versao": "2026-08",
+  "conceitos": [
+    {
+      "id": "micro_last_hit",
+      "titulo": "Last hit consistente",
+      "categoria": "execucao",
+      "aplicavel_a": [
+        "TOP",
+        "MIDDLE",
+        "BOTTOM",
+        "JUNGLE"
+      ],
+      "elo_relevante": [
+        "IRON",
+        "BRONZE",
+        "SILVER"
+      ],
+      "metricas_relacionadas": [
+        "csMin"
+      ],
+      "resumo": "Acertar o golpe final no minion no momento certo, sem desperdiçar dano nem perder o CS.",
+      "explicacao": "CS consistente é a base econômica do jogo antes de qualquer decisão de macro fazer diferença. Jogadores em elos mais baixos costumam perder CS não por falta de posicionamento, mas por não praticar o timing básico do último golpe em cada tipo de minion (melee, caster, cannon).",
+      "erro_comum": "Atacar o minion cedo demais (empurrando a wave sem querer) ou tarde demais (perdendo o CS de virada) por não calcular a janela de dano restante.",
+      "como_treinar": "Praticar contra bots ou em modo prática focando só em CS por 10 minutos, sem se preocupar com o oponente, até atingir uma consistência confortável.",
+      "nivel": 1
+    },
+    {
+      "id": "micro_trade_stance",
+      "titulo": "Postura de trade (quando trocar dano)",
+      "categoria": "combate",
+      "aplicavel_a": [
+        "TOP",
+        "MIDDLE",
+        "BOTTOM",
+        "UTILITY"
+      ],
+      "elo_relevante": [
+        "BRONZE",
+        "SILVER",
+        "GOLD"
+      ],
+      "metricas_relacionadas": [
+        "kda",
+        "deaths"
+      ],
+      "resumo": "Saber identificar quando o próprio campeão tem vantagem de dano/cooldown para iniciar uma troca, e quando é melhor evitar.",
+      "explicacao": "Cada matchup tem janelas específicas de vantagem (cooldown de uma habilidade chave do oponente gasto, item completado, nível de vantagem). Trocar dano fora dessas janelas geralmente resulta em perder a troca.",
+      "erro_comum": "Trocar dano de forma reativa (só quando o oponente ataca primeiro) em vez de identificar proativamente a própria janela de vantagem.",
+      "como_treinar": "Antes de cada troca, verifique mentalmente: eu tenho vantagem de nível, item ou cooldown agora? Se não tiver nenhuma das três, considere evitar a troca.",
+      "nivel": 1
+    },
+    {
+      "id": "micro_cooldown_tracking",
+      "titulo": "Rastrear cooldowns do oponente",
+      "categoria": "combate",
+      "aplicavel_a": [
+        "TOP",
+        "MIDDLE",
+        "BOTTOM",
+        "JUNGLE",
+        "UTILITY"
+      ],
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM"
+      ],
+      "metricas_relacionadas": [
+        "deaths",
+        "kda"
+      ],
+      "resumo": "Contar mentalmente quando o oponente usou sua habilidade principal de engajar/escapar, para saber quando ele fica vulnerável.",
+      "explicacao": "Saber que o oponente acabou de gastar seu dash de escape, por exemplo, é frequentemente o sinal certo para iniciar uma troca ou all-in com segurança extra.",
+      "erro_comum": "Ignorar completamente os cooldowns do oponente e reagir só ao que ele está fazendo no momento presente.",
+      "como_treinar": "Durante a partida, fale (mentalmente ou em voz alta) toda vez que o oponente usar uma habilidade chave, junto com o tempo aproximado de cooldown dela.",
+      "nivel": 2
+    },
+    {
+      "id": "micro_kiting",
+      "titulo": "Kiting (atacar e se reposicionar)",
+      "categoria": "combate",
+      "aplicavel_a": [
+        "BOTTOM",
+        "MIDDLE"
+      ],
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM"
+      ],
+      "metricas_relacionadas": [
+        "kda",
+        "deaths"
+      ],
+      "resumo": "Para campeões de dano à distância, atacar e se mover imediatamente depois (sem parar parado) maximiza dano causado e minimiza dano recebido.",
+      "explicacao": "Kiting bem executado é uma das maiores diferenças de nível de execução entre jogadores de elo médio e alto em campeões de atirador/mago com auto-ataque relevante.",
+      "erro_comum": "Ficar parado após cada auto-ataque em vez de se reposicionar imediatamente, recebendo dano desnecessário.",
+      "como_treinar": "Em modo prática, contra um bot em movimento, praticar o padrão atacar-mover-atacar-mover até virar automático.",
+      "nivel": 1
+    },
+    {
+      "id": "micro_dodge_skillshot",
+      "titulo": "Esquiva de skillshots",
+      "categoria": "combate",
+      "aplicavel_a": [
+        "TOP",
+        "MIDDLE",
+        "BOTTOM",
+        "JUNGLE",
+        "UTILITY"
+      ],
+      "elo_relevante": [
+        "IRON",
+        "BRONZE",
+        "SILVER"
+      ],
+      "metricas_relacionadas": [
+        "deaths"
+      ],
+      "resumo": "Mover-se de forma imprevisível (não em linha reta constante) para dificultar que habilidades direcionais acertem.",
+      "explicacao": "Muitas mortes em elos baixos vêm de habilidades de longo alcance que decidem o resultado de uma troca ou all-in. Movimentação errática reduz drasticamente a taxa de acerto do oponente.",
+      "erro_comum": "Farmar ou lutar sempre em linha reta, tornando previsível a trajetória para habilidades direcionais do oponente.",
+      "como_treinar": "Ao farmar perto do oponente, praticar pequenos ziguezagues entre os ataques, sem perder o timing do last hit.",
+      "nivel": 1
+    }
+  ]
+}

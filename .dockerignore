@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.gitignore
+npm-debug.log*
+coverage
+.env
+.env.local
+.env.*.local
+.sandbox-only
+tsconfig.sandbox-only.json
+jest-globals.sandbox-only.d.ts
+README.md

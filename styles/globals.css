@@ -1,0 +1,555 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* Variáveis mantidas em paralelo ao tema do Tailwind — usadas nos SVGs
+   (ProgressoChart.tsx referencia var(--teal) etc. diretamente) e em estilos
+   inline pontuais. Valores extraídos de verdade do CSS de produção da
+   Mobalytics/U.GG — ver DESIGN_SYSTEM.md. */
+:root {
+  --bg: #14121f;
+  --panel: #1a1a29;
+  --panel-2: #242236;
+  --line: #332f4d;
+  --gold: #f2bf43;
+  --gold-bright: #f6d481;
+  --teal: #2fd9c7;
+  --text: #e8e6f0;
+  --text-dim: #9a95b8;
+  --green: #45c390;
+  --red: #aa3028;
+  --yellow: #f6d481;
+  --radius: 10px;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    @apply bg-hextech-radial text-text font-body min-h-screen;
+    background-color: var(--bg);
+  }
+  h1, h2, h3 { @apply font-display tracking-wide text-gold-bright; margin: 0; }
+}
+
+@layer components {
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  /* Layout antigo (largura fixa, centralizado) — mantido só pra páginas
+     simples que ainda não migraram pro layout de barra lateral (login,
+     termos, privacidade). Dashboard e Trilha usam .app-shell abaixo. */
+  .container-app { @apply max-w-5xl mx-auto px-5 pt-7 pb-20; }
+
+  /* ---------- layout de largura total com barra lateral (estilo
+     U.GG/Mobalytics, referência visual enviada pelo usuário) ---------- */
+  .app-shell { @apply flex; min-height: 100vh; }
+  .sidebar-nav {
+    @apply flex flex-col items-center gap-1 flex-none;
+    width: 72px;
+    padding: 20px 0;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  .sidebar-nav-item {
+    @apply flex flex-col items-center justify-center gap-1 rounded-xl relative text-text-dim transition-colors;
+    width: 52px;
+    height: 52px;
+  }
+  .sidebar-nav-item:hover { @apply text-text; background: var(--panel-2); }
+  .sidebar-nav-item.active { color: var(--gold); background: var(--panel-2); }
+  .sidebar-nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 22px;
+    border-radius: 3px;
+    background: var(--gold);
+  }
+  .sidebar-nav-label { @apply text-[9px] uppercase tracking-wide leading-none text-center; }
+
+  .app-main { @apply flex-1 min-w-0; padding: 0 32px 64px; }
+  .app-main-inner { @apply w-full; max-width: 1400px; margin: 0 auto; }
+
+  /* Banner com arte de fundo (splash de campeão) — topo do dashboard. */
+  .hero-banner {
+    @apply relative rounded-2xl overflow-hidden flex items-end;
+    height: 260px;
+    margin: 24px 0;
+    background-size: cover;
+    background-position: center 20%;
+  }
+  .hero-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--bg) 0%, rgba(20, 18, 31, 0.55) 55%, rgba(20, 18, 31, 0.15) 100%);
+  }
+  .hero-banner-content { @apply relative z-10 p-7 w-full; }
+
+  @media (max-width: 640px) {
+    .sidebar-nav { width: 56px; }
+    .sidebar-nav-item { width: 42px; height: 42px; }
+    .sidebar-nav-label { display: none; }
+    .sidebar-nav-item.active::before { left: -14px; }
+    .app-main { padding: 0 14px 48px; }
+    .hero-banner { height: 180px; }
+  }
+
+  /* ---------- topbar ---------- */
+  .topbar { @apply flex items-center gap-3.5 py-4 border-b border-line mb-7 relative; }
+  .logo-hex {
+    @apply w-9 h-9 flex-none flex items-center justify-center font-display font-bold text-sm;
+    background: linear-gradient(145deg, var(--gold), #8a6d3b);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    color: #0a0e14;
+  }
+  .topbar h1 { @apply text-xl font-bold uppercase; }
+  .topbar .sub { @apply text-xs text-text-dim mt-0.5; }
+  .tag-proto { @apply ml-auto border border-teal text-teal text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full; }
+
+  /* Botão de ícone só — padrão da barra de utilidades da Mobalytics
+     (sino, engrenagem, avatar em botões circulares/quadrados discretos). */
+  .icon-btn {
+    @apply flex items-center justify-center w-9 h-9 rounded-lg text-text-dim border border-line bg-panel-2 transition-colors;
+  }
+  .icon-btn:hover { @apply text-gold-bright border-gold; }
+
+  /* ---------- cards ---------- */
+  .card {
+    @apply border border-line rounded-xl px-6 py-5 mb-5 relative overflow-hidden;
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  }
+  .card h2 { @apply text-lg uppercase font-semibold mb-1; }
+  .card .desc { @apply text-sm text-text-dim mb-4; }
+  .grid-2 { @apply grid grid-cols-1 md:grid-cols-2 gap-5; }
+
+  /* ---------- forms ---------- */
+  label { @apply block text-xs text-text-dim uppercase tracking-wide mb-1.5; }
+  input, select {
+    @apply w-full text-text px-3 py-2.5 rounded-md text-sm border border-line transition-all duration-200;
+    background: #0d121c;
+  }
+  input:focus, select:focus { @apply outline-none ring-2 ring-teal border-teal; }
+  .field { @apply mb-4; }
+  .row { @apply flex gap-3; }
+  .row > * { @apply flex-1; }
+  .riotid-row { @apply flex gap-2 items-center; }
+  .riotid-row input:first-child { @apply flex-[2]; }
+  .riotid-row span { @apply text-text-dim font-bold; }
+  .riotid-row input:last-child { @apply flex-1; }
+  .checkbox-row { @apply flex items-center gap-2 mb-4 text-sm text-text-dim; }
+  .checkbox-row input { @apply w-4 h-4 accent-gold; }
+  .helper { @apply text-xs text-text-dim mt-1.5; }
+
+  /* Input com ícone prefixado — padrão visto no login da Mobalytics
+     (envelope pro e-mail, cadeado pra senha). */
+  .field-icon-wrap { @apply relative; }
+  .field-icon-wrap input { @apply pl-10; }
+  .field-icon-wrap .field-icon {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 text-text-dim pointer-events-none text-base;
+  }
+
+  /* Alternador de aba com sublinhado (Sign in / Sign up da Mobalytics) —
+     mais discreto que um toggle de pílula preenchida. */
+  .tabs-underline { @apply flex gap-6 border-b border-line mb-6; }
+  .tabs-underline button {
+    @apply pb-3 text-sm font-semibold uppercase tracking-wide text-text-dim border-b-2 border-transparent transition-colors bg-transparent;
+  }
+  .tabs-underline button.active { @apply text-gold-bright border-gold; }
+  .tabs-underline button:hover:not(.active) { @apply text-text; }
+
+  /* Layout dividido de autenticação — metade visual (arte + gradiente),
+     metade formulário. Mesmo padrão da tela de Sign In da Mobalytics. */
+  .auth-split { @apply flex min-h-screen; }
+  .auth-split-visual {
+    @apply hidden lg:flex relative w-[42%] flex-col justify-between p-10 overflow-hidden bg-cover bg-center bg-panel;
+  }
+  .auth-split-visual::before {
+    content: "";
+    @apply absolute inset-0;
+    background: linear-gradient(180deg, rgba(20,18,31,.15) 0%, rgba(20,18,31,.55) 60%, rgba(20,18,31,.97) 100%);
+  }
+  .auth-split-visual > * { @apply relative z-10; }
+  .auth-split-form { @apply flex-1 flex items-center justify-center p-6; }
+
+  /* Título de destaque em duas cores, fonte condensada em caixa alta —
+     padrão "WIN MORE IN LEAGUE OF LEGENDS" da Mobalytics. */
+  .hero-title { @apply font-display font-bold uppercase leading-tight tracking-wide text-3xl md:text-4xl text-white; }
+  .hero-title .accent { @apply text-gold; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold uppercase tracking-wide
+           transition-all duration-200 active:scale-[0.97];
+  }
+  .btn-primary {
+    @apply w-full text-[#1a1000];
+    background: linear-gradient(180deg, var(--gold), #a9863f);
+  }
+  .btn-primary:hover { @apply brightness-110 shadow-lg shadow-gold/20 -translate-y-0.5; }
+  .btn-primary:disabled { @apply opacity-50 cursor-not-allowed translate-y-0 shadow-none; }
+  .btn-ghost { @apply w-full border border-line text-text; }
+  .btn-ghost:hover { @apply border-teal text-teal -translate-y-0.5; }
+  .btn-small { @apply px-3 py-1.5 text-xs bg-panel-2 border border-line text-text rounded-md transition-colors; }
+  .btn-small:hover { @apply border-teal text-teal; }
+
+  .divider-or { @apply flex items-center gap-3 my-4 text-text-dim text-xs uppercase tracking-widest; }
+  .divider-or::before, .divider-or::after { content: ""; @apply flex-1 h-px bg-line; }
+
+  .status-box { @apply mt-3.5 px-3.5 py-3 rounded-md text-sm; }
+  .status-box.error { @apply bg-[#2a1414] border border-[#5a1f1f] text-[#f2a5a5]; }
+
+  /* ---------- loading ---------- */
+  .spinner { @apply w-14 h-14 rounded-full border-4 border-line mx-auto mb-6; border-top-color: var(--gold); animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- trilha de elo ---------- */
+  .trilha-labels { @apply flex justify-between mb-3.5 text-sm text-text-dim; }
+  .trilha-labels b { @apply text-gold-bright; }
+  .ladder { @apply flex items-center gap-0 pt-2.5 pb-1; }
+  .node-wrap { @apply flex items-center flex-1 min-w-0; }
+  .node {
+    @apply flex-none relative flex flex-col items-center justify-center gap-1 font-display font-bold text-center text-text-dim transition-all duration-300 rounded-xl;
+    width: 100%;
+    max-width: 92px;
+    min-width: 0;
+    height: clamp(64px, 18vw, 92px);
+    font-size: clamp(8.5px, 2vw, 10.5px);
+    padding: clamp(4px, 1.5vw, 10px) 4px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+  }
+  .node.past { background: linear-gradient(145deg, #3a3220, #20200f); border-color: var(--gold); @apply text-gold; }
+  .node.current {
+    background: linear-gradient(145deg, var(--gold), #8a6d3b);
+    border-color: var(--gold);
+    @apply text-[#1a1000] animate-pulse-glow scale-110;
+  }
+  .node.target { border-color: var(--teal); @apply text-teal; box-shadow: 0 0 14px rgba(10,200,185,.25); }
+  .node-label { @apply leading-tight px-1; font-size: clamp(7.5px, 1.8vw, 10px); }
+  .tagline { @apply absolute -bottom-5 text-[9.5px] tracking-wide uppercase whitespace-nowrap; color: var(--gold); }
+  .tagline-target { @apply text-teal; }
+  .connector { @apply flex-1 h-0.5 min-w-[16px] bg-line relative overflow-hidden; }
+  .connector-fill { @apply absolute inset-y-0 left-0; background: var(--gold); }
+
+  .metric-bars { @apply mt-6 grid gap-3.5; }
+  .metric-bar-row { }
+  .mb-top { @apply flex justify-between text-xs mb-1.5; }
+  .mb-top .name { @apply text-text; }
+  .mb-top .val { @apply text-text-dim; }
+  .mb-track { @apply h-2 rounded-full overflow-hidden border border-line; background: var(--panel-2); }
+  .mb-fill { @apply h-full rounded-full relative overflow-hidden transition-[width] duration-700 ease-out; }
+  .mb-fill.ok { background: var(--green); }
+  .mb-fill.warn { background: var(--yellow); }
+  .mb-fill.bad { background: var(--red); }
+  .mb-fill::after {
+    content: "";
+    @apply absolute inset-0 animate-shimmer;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+    background-size: 200% 100%;
+  }
+
+  /* ---------- chips / diagnóstico ---------- */
+  .chip-row { @apply flex flex-wrap gap-2; }
+  .chip { @apply text-xs px-3 py-1.5 rounded-full border border-line transition-transform duration-150 hover:scale-105; background: var(--panel-2); color: var(--text-dim); }
+  .chip.gap { @apply border-[#5a1f1f] text-[#f2a5a5] bg-[#1c1010]; }
+  .chip.ok { @apply border-[#1f5a2a] text-[#9fe0ab] bg-[#0f1c11]; }
+
+  /* ---------- plano de treino ---------- */
+  .plan-card { @apply border border-line rounded-lg px-4 py-3.5 mb-3 transition-transform duration-200 hover:-translate-y-0.5; background: var(--panel-2); }
+  .plan-card:last-child { @apply mb-0; }
+  .plan-card .ph { @apply flex justify-between items-baseline mb-1.5; }
+  .plan-card .metric-name { @apply font-display font-bold text-gold-bright text-[15px] uppercase; }
+  .plan-card .metric-vals { @apply text-xs text-text-dim; }
+  .plan-card .causa { @apply text-sm mt-1.5 pt-2 border-t border-line; }
+  .plan-card .causa b { @apply text-teal; }
+  .all-good { @apply text-sm text-[#9fe0ab] py-1.5; }
+
+  /* ---------- simulação de sonho ---------- */
+  .slider-row { @apply flex items-center gap-3.5 mb-3.5; }
+  input[type=range] { @apply flex-1 accent-gold; }
+  .slider-val { @apply font-display font-bold text-gold-bright text-xl min-w-[70px] text-right; }
+  .dream-result { @apply text-sm border border-line rounded-lg p-3.5; background: var(--panel-2); }
+  .dream-result b { @apply text-gold-bright; }
+
+  /* ---------- gamificação ---------- */
+  .streak { @apply flex items-center gap-2.5 mb-4 text-[15px]; }
+  .streak .flame { @apply text-2xl inline-block animate-float-slow; }
+  .badge-row { @apply flex flex-wrap gap-2 mb-4; }
+  .badge { @apply text-xs px-2.5 py-1.5 rounded-md border border-line transition-transform duration-150 hover:scale-105; background: var(--panel-2); }
+  .autonomy-msg { @apply text-sm px-3.5 py-3 border-l-[3px] border-teal rounded-r-md; background: var(--panel-2); }
+
+  /* ---------- histórico ---------- */
+  .table-wrap { @apply overflow-x-auto; }
+  .champion-icon {
+    @apply rounded-md cursor-help;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line);
+  }
+  .champion-icon:hover { border-color: var(--gold); }
+  .summoner-icon {
+    @apply rounded-full;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .rank-emblem {
+    width: 40px;
+    height: 40px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+  }
+  .rank-emblem-sm { width: clamp(20px, 6vw, 28px); height: clamp(20px, 6vw, 28px); }
+
+  /* ---------- coach de IA — blocos estruturados ---------- */
+  .coach-block { @apply rounded-xl p-4; background: var(--panel-2); border: 1px solid var(--line); }
+  .coach-block-label { @apply text-xs uppercase tracking-widest text-text-dim mb-2; }
+  .coach-block-text { @apply text-sm leading-relaxed; }
+  .coach-block-diagnostico { border-left: 3px solid var(--gold); }
+  .coach-block-causa { border-left: 3px solid var(--teal); }
+  .coach-block-acoes { border-left: 3px solid var(--gold-bright); }
+  .coach-checklist { @apply flex flex-col gap-2 mt-1; }
+  .coach-checklist li {
+    @apply flex items-center gap-3 text-sm py-2 px-3 rounded-lg cursor-pointer transition-colors;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .coach-checklist li:hover { border-color: var(--gold); }
+  .coach-checklist li.checked { @apply text-text-dim line-through; border-color: var(--teal); }
+  .coach-checkbox {
+    @apply flex items-center justify-center flex-none rounded-md text-xs;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--line);
+    color: var(--teal);
+  }
+
+  /* ---------- balão flutuante de alerta de tilt ---------- */
+  .tilt-balloon {
+    @apply fixed flex items-center justify-center rounded-full cursor-pointer animate-float-slow animate-pulse-glow-alert;
+    bottom: 28px;
+    right: 28px;
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+    background: linear-gradient(145deg, #f0784f, #a83f1f);
+    border: 2px solid #ffb088;
+    z-index: 60;
+  }
+  .tilt-balloon-pulse {
+    @apply absolute inset-0 rounded-full;
+    animation: tilt-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    background: rgba(240, 120, 80, 0.5);
+  }
+  @keyframes tilt-ping {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+
+  /* ---------- modal genérico (usado pelo alerta de tilt) ---------- */
+  .modal-backdrop {
+    @apply fixed inset-0 flex items-center justify-center p-4;
+    background: rgba(10, 9, 16, 0.75);
+    z-index: 70;
+  }
+  .modal-panel {
+    @apply rounded-2xl p-6 w-full;
+    max-width: 480px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .modal-header { @apply flex items-center gap-3 mb-2; }
+  .modal-header h3 { @apply flex-1 text-base font-display font-bold; }
+  .modal-highlight {
+    @apply text-sm rounded-lg px-3 py-2 mt-3;
+    background: rgba(240, 120, 80, 0.12);
+    border: 1px solid rgba(240, 120, 80, 0.35);
+    color: #ffb088;
+  }
+
+  /* Variante compacta — conteúdo curto de propósito, nunca deveria
+     precisar de scroll (por isso não herda o overflow-y/max-height do
+     .modal-panel base, que existe pra casos com mais conteúdo). */
+  .modal-panel-compact {
+    @apply text-center relative;
+    max-width: 340px;
+    max-height: none;
+    overflow-y: visible;
+  }
+  .tilt-modal-close { @apply absolute; top: 14px; right: 14px; }
+  .tilt-modal-streak { @apply flex flex-col items-center gap-1 mt-2 mb-4; }
+  .tilt-modal-streak-number {
+    @apply font-display font-bold leading-none;
+    font-size: 44px;
+    color: #ff9466;
+  }
+  .tilt-modal-streak-label { @apply text-xs uppercase tracking-widest text-text-dim; }
+  .tilt-modal-line { @apply text-sm leading-relaxed; margin-top: 12px; }
+  .tilt-modal-action { color: #ffb088; }
+
+  /* ---------- mapa interativo (trilha de aprendizado) ---------- */
+  .map-interativo-wrap {
+    @apply relative w-full rounded-lg overflow-hidden;
+    aspect-ratio: 1 / 1;
+    max-width: 420px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+  }
+  .map-interativo-img { @apply w-full h-full object-cover; }
+  .map-hotspot {
+    @apply absolute rounded-full cursor-pointer transition-all;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--bg);
+  }
+  .map-hotspot:hover { filter: brightness(1.2); }
+  .map-hotspot-info {
+    @apply rounded-lg p-3.5 mt-3;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    min-height: 74px;
+  }
+  .map-hotspot-info-empty { @apply text-sm text-text-dim flex items-center justify-center; }
+
+  /* ---------- trilha de aprendizado ---------- */
+  .nivel-selector { @apply flex gap-2 flex-wrap mb-2; }
+  .nivel-pill {
+    @apply flex flex-col items-start gap-0.5 rounded-lg px-3.5 py-2 text-left transition-colors relative;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    min-width: 120px;
+  }
+  .nivel-pill:hover { border-color: var(--gold); }
+  .nivel-pill.active { border-color: var(--teal); background: rgba(47, 217, 199, 0.08); }
+  .nivel-pill-num { @apply text-[10px] uppercase tracking-widest text-text-dim; }
+  .nivel-pill-title { @apply text-sm font-semibold; }
+  .nivel-pill.active .nivel-pill-title { color: var(--teal); }
+  .nivel-pill-check {
+    @apply absolute flex items-center justify-center rounded-full text-[10px];
+    top: -6px;
+    right: -6px;
+    width: 16px;
+    height: 16px;
+    background: var(--green);
+    color: #0a1428;
+  }
+  .trilha-card { @apply flex items-start gap-3; }
+  .trilha-card-num {
+    @apply flex items-center justify-center rounded-full flex-none font-display font-bold;
+    width: 26px;
+    height: 26px;
+    background: var(--panel-2);
+    border: 1px solid rgba(242, 191, 67, 0.4);
+    color: var(--gold);
+    font-size: 12px;
+  }
+  table { @apply w-full border-collapse text-[12.8px]; }
+  th, td { @apply text-left px-2.5 py-2 border-b border-line whitespace-nowrap; }
+  th { @apply text-text-dim font-semibold uppercase text-[11px] tracking-wide; }
+  td.win { @apply text-teal font-semibold; }
+  td.loss { @apply text-text-dim; }
+  .cell-metric { font-family: 'JetBrains Mono', monospace; }
+  .ideal-hit { @apply text-good font-semibold; }
+  .ideal-miss { @apply text-bad; }
+
+  /* ---------- gráfico ---------- */
+  .chart-wrap svg { @apply w-full block; height: 180px; }
+
+  /* ---------- cabeçalho do dashboard ---------- */
+  .dash-header { @apply flex items-center justify-between gap-4 flex-wrap mb-5; }
+  .dash-id { @apply flex items-center gap-3.5; }
+  .avatar { @apply w-[52px] h-[52px] rounded-lg border border-line flex items-center justify-center font-display font-bold text-lg text-gold; background: linear-gradient(145deg, var(--panel-2), #0d121c); }
+  .dash-id h2 { @apply text-xl; }
+  .dash-id .sub { @apply text-xs text-text-dim; }
+  .reset-link { @apply bg-transparent border-none text-text-dim text-xs underline p-0 cursor-pointer transition-colors hover:text-teal; }
+  .rank-pill { @apply flex items-center gap-2.5 rounded-full px-4 py-2 border border-line; background: var(--panel-2); }
+  .rank-pill .tier { @apply font-display font-bold text-gold-bright text-[15px] uppercase; }
+  .rank-pill .lp { @apply text-xs text-text-dim; }
+  .rank-pill .wr { @apply text-xs text-teal font-semibold; }
+
+  .text-dim-small { @apply text-xs text-text-dim; }
+
+  .privacy-content h2 { @apply text-lg mt-6 mb-2 first:mt-0; }
+  .privacy-content p { @apply text-sm leading-relaxed mb-3 text-text; }
+  .privacy-content ul { @apply text-sm leading-relaxed mb-3 pl-5 list-disc text-text; }
+  .privacy-content li { @apply mb-1.5; }
+  .privacy-content b { @apply text-gold-bright; }
+  .privacy-table { @apply w-full text-sm my-3; }
+  .privacy-table th, .privacy-table td { @apply text-left px-3 py-2 border-b border-line; }
+  .privacy-table th { @apply text-text-dim uppercase text-xs; }
+
+  .usage-card { @apply border border-line rounded-lg p-4 flex flex-col gap-2; background: var(--panel-2); }
+  .usage-card-title { @apply font-display font-bold text-gold-bright text-sm uppercase; }
+  .usage-metrics { @apply flex flex-col gap-1 py-1; }
+  .usage-metric-row { @apply flex justify-between text-xs; }
+  .usage-note { @apply leading-relaxed; }
+  .usage-link { @apply text-center mt-auto; }
+
+  .password-input-wrap { @apply relative; }
+  .password-input-wrap input { @apply pr-10; }
+  .password-toggle-btn {
+    @apply absolute top-1/2 right-2 -translate-y-1/2 bg-transparent border-none cursor-pointer text-sm leading-none p-1 opacity-70 transition-opacity;
+  }
+  .password-toggle-btn:hover { @apply opacity-100; }
+
+  /* ---------- onboarding ---------- */
+  .onboarding-shell { @apply max-w-lg mx-auto px-5 pt-10 pb-20 min-h-screen flex flex-col justify-center; }
+  .onboarding-step-label { @apply text-xs uppercase tracking-widest text-teal mb-2; }
+  .onboarding-loading-text { @apply text-sm text-text-dim mt-5 min-h-[20px]; }
+
+  .choice-grid { @apply grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5; }
+  .choice-btn {
+    @apply border border-line rounded-lg px-3 py-3.5 text-sm text-text text-center transition-all cursor-pointer;
+    background: var(--panel-2);
+  }
+  .choice-btn:hover { @apply border-teal -translate-y-0.5; }
+  .choice-btn.selected { @apply border-gold text-gold-bright; background: linear-gradient(145deg, #3a3220, #20200f); }
+
+  .flash-stage { @apply flex flex-col items-center justify-center text-center min-h-[220px]; }
+  .flash-label { @apply text-xs uppercase tracking-widest text-text-dim mb-3; }
+  .flash-value { @apply font-display font-bold text-gold-bright text-3xl md:text-4xl leading-tight; }
+  .flash-sub { @apply text-sm text-text-dim mt-2; }
+  .flash-insight { @apply text-base leading-relaxed text-text max-w-md; }
+
+  .onboarding-progress { @apply flex gap-1.5 justify-center mb-6; }
+  .onboarding-progress-dot { @apply h-1.5 rounded-full bg-line transition-all; width: 22px; }
+  .onboarding-progress-dot.active { background: var(--gold); }
+  .onboarding-progress-dot.done { background: var(--teal); }
+
+  /* ---------- seletor de contas de LoL ---------- */
+  .account-switcher { @apply relative; }
+  .account-switcher-btn {
+    @apply flex items-center gap-2 border border-line rounded-lg px-3 py-2 text-sm text-text cursor-pointer transition-colors;
+    background: var(--panel-2);
+  }
+  .account-switcher-btn:hover { @apply border-teal; }
+  .account-switcher-menu {
+    @apply absolute right-0 mt-2 w-64 rounded-lg border border-line overflow-hidden z-20;
+    background: var(--panel);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  .account-switcher-item {
+    @apply w-full text-left px-4 py-2.5 text-sm text-text cursor-pointer transition-colors flex flex-col gap-0.5;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .account-switcher-item:last-of-type { border-bottom: none; }
+  .account-switcher-item:hover { background: var(--panel-2); }
+  .account-switcher-item.active { color: var(--gold-bright); }
+  .account-switcher-item .sub { @apply text-xs text-text-dim; }
+  .account-switcher-add {
+    @apply w-full text-left px-4 py-3 text-sm text-teal cursor-pointer transition-colors;
+    background: var(--panel-2);
+    border: none;
+  }
+  .account-switcher-add:hover { @apply text-gold-bright; }
+}

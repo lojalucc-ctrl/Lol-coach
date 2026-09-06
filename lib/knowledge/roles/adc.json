@@ -1,0 +1,120 @@
+{
+  "versao": "2026-08",
+  "rota": "BOTTOM",
+  "conceitos": [
+    {
+      "id": "adc_dependencia_de_itens",
+      "titulo": "Curva de poder dependente de itens",
+      "categoria": "identidade_da_rota",
+      "elo_relevante": [
+        "IRON",
+        "BRONZE",
+        "SILVER"
+      ],
+      "metricas_relacionadas": [
+        "csMin"
+      ],
+      "resumo": "Atiradores tipicamente começam fracos e crescem principalmente através de itens completos, muito mais do que através de níveis.",
+      "explicacao": "Isso torna o CS consistente ainda mais crítico para essa rota especificamente — cada item atrasado significa uma janela inteira de poder perdida. Também significa que o atirador deve evitar riscos desnecessários no early game, já que tem pouco poder para se defender sozinho antes dos primeiros itens.",
+      "erro_comum": "Jogar de forma agressiva demais no early game, antes de ter itens suficientes para sobreviver a uma retaliação.",
+      "como_treinar": "Priorize CS consistente sobre trades arriscadas nos primeiros minutos, especialmente em campeões com curva de poder mais lenta.",
+      "nivel": 1
+    },
+    {
+      "id": "adc_posicionamento_teamfight",
+      "titulo": "Posicionamento em teamfight",
+      "categoria": "combate",
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM"
+      ],
+      "metricas_relacionadas": [
+        "deaths",
+        "kda"
+      ],
+      "resumo": "O atirador costuma ser o maior dano sustentado do time, mas também o mais frágil — posicionamento correto é a diferença entre carregar a luta e morrer sem dar dano.",
+      "explicacao": "A regra geral é atacar o alvo mais próximo e seguro que ainda causa dano relevante, mantendo distância máxima dos assassinos/tanques inimigos que podem pular no atirador. Perder o atirador cedo numa teamfight costuma decidir o resultado da luta.",
+      "erro_comum": "Focar em causar o máximo de dano possível sem considerar o próprio risco de posicionamento, morrendo cedo demais na luta.",
+      "como_treinar": "Em toda teamfight, identifique antes de engajar qual inimigo representa a maior ameaça de te alcançar, e posicione-se pensando em manter distância dele.",
+      "nivel": 2
+    },
+    {
+      "id": "adc_dependencia_de_suporte",
+      "titulo": "Sinergia com o suporte",
+      "categoria": "identidade_da_rota",
+      "elo_relevante": [
+        "BRONZE",
+        "SILVER",
+        "GOLD"
+      ],
+      "metricas_relacionadas": [
+        "kda",
+        "deaths"
+      ],
+      "resumo": "Bot lane é a única rota jogada em dupla desde o início — decisões de trade e all-in dependem de comunicação e sincronia com o suporte.",
+      "explicacao": "Um atirador que troca dano sem considerar se o suporte está pronto para engajar/proteger junto costuma perder trades que venceria se estivesse sincronizado.",
+      "erro_comum": "Iniciar trades ou recuar sem avisar/coordenar com o suporte, ficando isolado no momento errado.",
+      "como_treinar": "Antes de iniciar uma troca, confirme visualmente que o suporte está posicionado para apoiar, e não apenas parado ao lado.",
+      "nivel": 1
+    },
+    {
+      "id": "adc_rastreio_feiticos_janela_all_in",
+      "titulo": "Rastrear feitiços de invocador da dupla adversária pra saber a janela de all-in",
+      "categoria": "fundamentos_de_lane",
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM",
+        "EMERALD"
+      ],
+      "metricas_relacionadas": [
+        "deaths",
+        "killPart"
+      ],
+      "resumo": "Saber quando o atirador ou suporte adversário gastou Exaustão, Cura ou Flash é o que diferencia um all-in seguro de uma jogada arriscada — e o nível 2 costuma ser o primeiro grande momento de força da dupla.",
+      "explicacao": "A dupla de baixo (atirador + suporte) tem uma sequência clássica de janelas de força ao longo do laning: o nível 2 é geralmente a primeira, porque quem chega no nível 2 primeiro (matando 2 minions rápido) ganha uma habilidade extra momentânea de vantagem. Depois disso, cada feitiço de invocador gasto pelo lado adversário (Exaustão pra fugir, Cura pra sobreviver a uma troca, Flash usado errado) abre uma janela onde um all-in tem muito mais chance de valer a pena.",
+      "erro_comum": "Forçar all-in sem saber se o suporte adversário ainda tem Exaustão disponível — um Exaustão bem usado pode reverter completamente um all-in que estava ganho.",
+      "como_treinar": "Durante o laning, mantenha mentalmente o controle de quais feitiços de invocador da dupla adversária já foram usados e o tempo de recarga de cada um — é uma das informações de maior retorno que dá pra rastrear sozinho.",
+      "nivel": 2
+    },
+    {
+      "id": "adc_prioridade_por_curva_de_poder",
+      "titulo": "Decidir prioridade de luta pela curva de poder do seu time",
+      "categoria": "planejamento",
+      "nivel": 3,
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM",
+        "EMERALD"
+      ],
+      "metricas_relacionadas": [
+        "deaths"
+      ],
+      "resumo": "Um atirador sem itens é fraco em luta de time — reconhecer em qual fase do jogo seu time deve procurar luta (ou evitar) é uma decisão estratégica, não só mecânica.",
+      "explicacao": "A curva de poder do atirador é bem marcada por itens completos (2º e 3º item costumam ser os maiores saltos). Antes desses spikes, seu time tende a perder lutas prolongadas — vale mais jogar por objetivos e picks isolados. Depois deles, teamfights de 5x5 favorecem mais o seu lado. Reconhecer essa curva e comunicar (ou simplesmente jogar em função dela) muda a decisão de \"lutar agora ou esperar\".",
+      "erro_comum": "Entrar em teamfight de 5x5 cedo demais, antes do 2º item, só porque o time chamou — perdendo a luta que seria vencida facilmente alguns minutos depois.",
+      "como_treinar": "Saiba de cabeça qual é o seu power spike de itens principal (geralmente o 2º item completo). Antes dele, evite empurrar pra luta de time — depois dele, procure ativamente."
+    },
+    {
+      "id": "adc_kiting_avancado_teamfight_5v5",
+      "titulo": "Kiting avançado em teamfight real (não só 1x1)",
+      "categoria": "combate",
+      "nivel": 4,
+      "elo_relevante": [
+        "PLATINUM",
+        "EMERALD",
+        "DIAMOND"
+      ],
+      "metricas_relacionadas": [
+        "deaths",
+        "kda"
+      ],
+      "resumo": "Kitar numa luta de 5x5 é bem mais difícil que kitar em 1x1 — envolve gerenciar múltiplas ameaças, terreno e a posição dos seus próprios aliados ao mesmo tempo.",
+      "explicacao": "Em teamfight real, o atirador raramente está reagindo a só um inimigo — tanques e assassinos tentam isolar, enquanto o próprio time do atirador bloqueia rotas de fuga sem querer. Kiting avançado significa posicionar pensando no PRÓXIMO ângulo de ataque inimigo, não só no atual, e usar o terreno (paredes, brush) pra cortar linha de visão de skillshots enquanto continua atacando.",
+      "erro_comum": "Kitar em linha reta pra trás — a rota mais óbvia e mais fácil de ser interceptada por dash/gancho inimigo.",
+      "como_treinar": "Pratique kitar em ângulos (diagonal, ziguezague) em vez de linha reta, e observe o mapa/terreno ao redor antes da luta começar pra já saber pra onde recuar."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+# Roda scripts/collect-elite-benchmarks.js nas máquinas do GitHub (que têm
+# internet livre, ao contrário do sandbox de desenvolvimento do projeto) —
+# ver PROJECT_LOG.md ("COLETA DE DADOS DE ELITE") para o contexto completo.
+#
+# ============================================================================
+# CONFIGURAÇÃO NECESSÁRIA (fazer uma vez, antes do primeiro uso)
+# ============================================================================
+# No GitHub: Settings → Secrets and variables → Actions → New repository
+# secret. Criar estes três, com os MESMOS valores do seu .env.local:
+#
+#   RIOT_API_KEY_DEV           (atenção: expira a cada 24h — atualize o
+#                                Secret sempre que gerar uma chave nova)
+#   SUPABASE_URL
+#   SUPABASE_SERVICE_ROLE_KEY
+#
+# Nunca coloque esses valores direto neste arquivo — Secrets ficam
+# criptografados e nunca aparecem em log, nem para quem tem acesso ao
+# repositório.
+#
+# ============================================================================
+# COMO RODAR
+# ============================================================================
+# Aba "Actions" do repositório → "Coleta de benchmarks de elite" (menu à
+# esquerda) → botão "Run workflow" → escolher os parâmetros → "Run workflow".
+# Acompanhe o progresso clicando na execução em andamento. Ao final, o
+# relatório fica disponível para download na seção "Artifacts" da execução
+# (role até o final da página da execução).
+
+name: Coleta de benchmarks de elite
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Região/servidor (ex.: br1, na1, euw1, kr)"
+        required: false
+        default: "br1"
+        type: string
+      elo_bracket:
+        description: "Faixa de elo a coletar"
+        required: true
+        default: "MESTRE_PLUS"
+        type: choice
+        options:
+          - "FERRO_BRONZE"
+          - "PRATA"
+          - "OURO_PLATINA"
+          - "ESMERALDA_DIAMANTE"
+          - "MESTRE_PLUS"
+      sample:
+        description: "Quantas partidas-amostra coletar por rota"
+        required: false
+        default: "45"
+        type: string
+      matches_per_player:
+        description: "Máximo de partidas recentes por jogador"
+        required: false
+        default: "8"
+        type: string
+      write_to_database:
+        description: "Gravar de verdade em role_benchmarks?"
+        required: true
+        default: "nao"
+        type: choice
+        options:
+          - "nao"
+          - "sim"
+
+  # Para rodar automaticamente toda semana, descomente o bloco abaixo.
+  # Repare que uma execução agendada NUNCA passa --write (fica sempre em
+  # modo dry-run) — gravar de verdade continua exigindo rodar manualmente
+  # com "sim", como camada extra de segurança contra gravar dado ruim sem
+  # ninguém revisar antes.
+  #
+  # schedule:
+  #   - cron: "0 6 * * 1" # toda segunda-feira às 06:00 UTC
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90 # a coleta pode levar bastante tempo por causa do rate limit da Riot
+
+    steps:
+      - name: Baixar o código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar só o necessário (@supabase/supabase-js)
+        run: npm install @supabase/supabase-js --no-save
+
+      - name: Rodar a coleta
+        env:
+          RIOT_API_KEY_DEV: ${{ secrets.RIOT_API_KEY_DEV }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          ARGS="--platform=${{ inputs.platform }} --elo=${{ inputs.elo_bracket }} --sample=${{ inputs.sample }} --matches-per-player=${{ inputs.matches_per_player }}"
+          if [ "${{ inputs.write_to_database }}" = "sim" ]; then
+            ARGS="$ARGS --write"
+          fi
+          echo "Rodando: node scripts/collect-elite-benchmarks.js $ARGS"
+          node scripts/collect-elite-benchmarks.js $ARGS
+
+      - name: Disponibilizar o relatório para download
+        if: always() # sobe o relatório mesmo se o passo anterior falhar no meio
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-benchmarks-${{ inputs.elo_bracket }}
+          path: scripts/output/*.json
+          if-no-files-found: warn
+          retention-days: 30

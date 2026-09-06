@@ -1,0 +1,100 @@
+{
+  "versao": "2026-08",
+  "rota": "TOP",
+  "conceitos": [
+    {
+      "id": "top_isolamento",
+      "titulo": "Top é uma rota isolada — jogue em função disso",
+      "categoria": "identidade_da_rota",
+      "elo_relevante": [
+        "IRON",
+        "BRONZE",
+        "SILVER"
+      ],
+      "metricas_relacionadas": [
+        "csMin",
+        "killPart"
+      ],
+      "resumo": "Top lane raramente recebe ajuda direta antes do meio da partida — o jogador de top precisa saber sobreviver e crescer sozinho.",
+      "explicacao": "Diferente de bot lane (que tem suporte) ou mid (perto da jungle), o topper passa boa parte do early game sem suporte de ninguém. Isso significa que decisões de risco (all-in, trade, engajar) precisam ser tomadas considerando que, na maioria das vezes, não vai chegar ajuda a tempo.",
+      "erro_comum": "Jogar de forma excessivamente agressiva esperando um gank que não vem, ou o oposto: jogar tão passivo que perde toda a pressão de rota.",
+      "como_treinar": "Antes de cada all-in em top, pergunte: eu ganho essa luta SOZINHO, sem contar com gank? Se a resposta for não, reavalie.",
+      "nivel": 1
+    },
+    {
+      "id": "top_teleport_timing",
+      "titulo": "Uso de Teleport para impactar o mapa",
+      "categoria": "planejamento",
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM"
+      ],
+      "metricas_relacionadas": [
+        "killPart"
+      ],
+      "resumo": "O feitiço de invocador Teleport permite ao topper impactar objetivos em outras partes do mapa sem abrir mão totalmente da rota.",
+      "explicacao": "Saber quando guardar o Teleport para uma luta por dragão/Arauto, em vez de gastar cedo só para voltar à rota depois de recall, é uma das maiores diferenças entre toppers de elo baixo e médio.",
+      "erro_comum": "Usar Teleport de forma reflexiva, só para voltar rápido à lane depois de comprar, sem considerar objetivos de mapa que estão prestes a acontecer.",
+      "como_treinar": "Antes de recall, olhe o tempo até o próximo dragão/Arauto e pergunte se vale mais a pena guardar o Teleport para aparecer nesse objetivo.",
+      "nivel": 3
+    },
+    {
+      "id": "top_matchup_conhecimento",
+      "titulo": "Conhecer o próprio matchup específico",
+      "categoria": "planejamento",
+      "elo_relevante": [
+        "BRONZE",
+        "SILVER",
+        "GOLD"
+      ],
+      "metricas_relacionadas": [
+        "deaths",
+        "kda"
+      ],
+      "resumo": "Top lane é a rota mais dependente de conhecimento de matchup específico — quem tem vantagem no early, no mid e por quê.",
+      "explicacao": "Diferente de outras rotas, os duelos de top costumam durar a partida inteira sem muita interferência externa, então entender exatamente em que fase do jogo o próprio campeão é mais forte ou mais fraco contra o campeão adversário é essencial para saber quando pressionar e quando esperar.",
+      "erro_comum": "Jogar a rota sempre do mesmo jeito, independente de qual campeão está do outro lado.",
+      "como_treinar": "Depois de cada derrota de rota, pesquise rapidamente se aquele matchup específico é considerado desfavorável, e o que costuma ser recomendado fazer nele.",
+      "nivel": 2
+    },
+    {
+      "id": "top_split_push_juice",
+      "titulo": "Aproveitar o isolamento para split push",
+      "categoria": "planejamento",
+      "elo_relevante": [
+        "PLATINUM",
+        "EMERALD",
+        "DIAMOND"
+      ],
+      "metricas_relacionadas": [
+        "csMin"
+      ],
+      "resumo": "A mesma característica que isola o topper no early pode virar uma arma no mid/late game via split push.",
+      "explicacao": "Campeões de top que escalam bem e ganham duelos 1x1 se beneficiam de continuar pressionando uma rota lateral sozinhos no mid game, forçando decisões difíceis do time inimigo (ver conceito de split push em macro.json).",
+      "erro_comum": "Abandonar completamente a lane isolada para sempre agrupar com o time, mesmo em campeões que se beneficiariam mais de continuar pressionando sozinhos.",
+      "como_treinar": "Avalie se o seu campeão vence a maioria dos duelos 1x1 no estágio atual da partida — se sim, considere puxar pressão lateral em vez de sempre agrupar.",
+      "nivel": 4
+    },
+    {
+      "id": "top_janela_de_troca_nivel_1_3",
+      "titulo": "Saber a janela de troca nos níveis 1 a 3",
+      "categoria": "fundamentos_de_lane",
+      "elo_relevante": [
+        "IRON",
+        "BRONZE",
+        "SILVER",
+        "GOLD"
+      ],
+      "metricas_relacionadas": [
+        "deaths",
+        "kda"
+      ],
+      "resumo": "Cada campeão tem um nível em que fica mais forte no confronto direto nos primeiros minutos — trocar (ou evitar trocar) sem saber isso custa uma morte cara logo no início.",
+      "explicacao": "Nos níveis 1 a 3, pequenas diferenças de kit (alcance, dano de habilidade, cooldown) decidem quem ganha uma troca curta. Um erro comum é entrar em confronto só porque \"parece uma boa hora\", sem saber se o próprio campeão é mais forte que o do oponente NAQUELE nível específico. Uma morte no começo do jogo custa proporcionalmente muito mais ouro e XP que uma morte no meio ou fim de partida, e também tira presença de rota (menos CS, menos controle de wave) pelos minutos seguintes.",
+      "erro_comum": "Fazer all-in ou aceitar uma troca prolongada sem saber se o jungler adversário está por perto — mesmo vencendo o confronto 1x1, um gank no meio da troca vira morte dupla ou só sua.",
+      "como_treinar": "Antes de trocar nos níveis 1-3, confirme duas coisas: (1) seu campeão é favorito nessa troca especificamente nesse nível, e (2) você tem visão ou uma leitura razoável de onde está o jungler inimigo.",
+      "nivel": 1
+    }
+  ]
+}

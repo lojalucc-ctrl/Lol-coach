@@ -1,0 +1,263 @@
+{
+  "versao": "2026-08",
+  "conceitos": [
+    {
+      "id": "macro_gerenciamento_onda_freeze",
+      "titulo": "Congelar a wave (freezing)",
+      "categoria": "gerenciamento_de_onda",
+      "aplicavel_a": [
+        "TOP",
+        "MIDDLE",
+        "BOTTOM"
+      ],
+      "elo_relevante": [
+        "IRON",
+        "BRONZE",
+        "SILVER",
+        "GOLD"
+      ],
+      "metricas_relacionadas": [
+        "csMin",
+        "deaths"
+      ],
+      "resumo": "Manter a wave parada perto da própria torre para punir o adversário se ele tentar farmar, sem se expor a gank.",
+      "explicacao": "Congelar significa deixar o equilíbrio de minions favorecer o seu lado (mais minions seus do que do oponente na wave), fazendo a wave parar de empurrar sozinha perto da sua torre. Isso obriga o oponente a se expor debaixo da sua torre para farmar, ou perder CS. É a ferramenta correta quando você está atrás no lane e precisa de segurança, ou quando quer punir o oponente que faz push errado.",
+      "erro_comum": "Jogadores de elo baixo empurram toda wave que aparece, sem entender que isso abre a própria rota pra gank e dá free farm pro oponente se ele responder com um freeze.",
+      "como_treinar": "Nas primeiras partidas de treino, tente identificar em qual situação (vantagem, desvantagem, neutro) você deveria empurrar, congelar ou fazer slow push — e pratique deixar a wave parada de propósito por 2-3 minutos.",
+      "nivel": 3
+    },
+    {
+      "id": "macro_gerenciamento_onda_slow_push",
+      "titulo": "Slow push (empurrar aos poucos para call de recall/gank)",
+      "categoria": "gerenciamento_de_onda",
+      "aplicavel_a": [
+        "TOP",
+        "MIDDLE",
+        "BOTTOM"
+      ],
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM"
+      ],
+      "metricas_relacionadas": [
+        "csMin"
+      ],
+      "resumo": "Deixar a própria wave acumular minions aos poucos (matando só os cannon/casters, deixando os melee baterem) para estourar uma wave grande na torre inimiga no momento certo.",
+      "explicacao": "Um slow push bem-feito cria uma wave enorme que ou força o oponente a recuar pra torre (perdendo tempo de farm/xp) ou obriga ele a tankar dano de torre para não perder estrutura. É a base para criar espaço para recalls seguros, para preparar um all-in, ou para abrir espaço no mapa antes de uma rotação.",
+      "erro_comum": "Empurrar a wave rápido demais (matando tudo assim que aparece) desperdiça o potencial de pressão que um slow push bem construído geraria.",
+      "como_treinar": "Escolha uma partida em que você está com pequena vantagem de lane e tente conscientemente NÃO matar os minions melee por 1-2 waves, deixando eles se acumularem, e observe o tamanho da wave que chega na torre inimiga.",
+      "nivel": 3
+    },
+    {
+      "id": "macro_visao_pre_objetivo",
+      "titulo": "Controle de visão antes de objetivos",
+      "categoria": "visao",
+      "aplicavel_a": [
+        "JUNGLE",
+        "UTILITY",
+        "TOP",
+        "MIDDLE",
+        "BOTTOM"
+      ],
+      "elo_relevante": [
+        "BRONZE",
+        "SILVER",
+        "GOLD",
+        "PLATINUM"
+      ],
+      "metricas_relacionadas": [
+        "vision"
+      ],
+      "resumo": "Colocar wards nos arbustos ao redor de Dragão/Arauto/Barão de 60 a 90 segundos antes do objetivo nascer, para saber se o time inimigo está indo contestar.",
+      "explicacao": "Objetivos perdidos por engajos inesperados (o time inimigo já estava escondido no arbusto e o time do usuário nem sabia) são uma das maiores fontes de perda de partidas em elos baixos e médios. Visão prévia dá tempo de decidir: forçar a luta, recuar, ou trocar o objetivo por outro lugar do mapa.",
+      "erro_comum": "Só colocar visão no exato momento em que o objetivo já está prestes a nascer, quando já não há mais tempo de reagir a uma emboscada.",
+      "como_treinar": "No minuto imediatamente anterior a cada spawn de dragão (e antes do Arauto/Barão), pare e pergunte: eu sei exatamente onde está o time inimigo agora? Se não sabe, é hora de colocar visão.",
+      "nivel": 2
+    },
+    {
+      "id": "macro_prioridade_de_rotacao",
+      "titulo": "Prioridade de lane e tempo de rotação",
+      "categoria": "rotacao",
+      "aplicavel_a": [
+        "TOP",
+        "MIDDLE",
+        "BOTTOM",
+        "JUNGLE"
+      ],
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM",
+        "EMERALD"
+      ],
+      "metricas_relacionadas": [
+        "killPart",
+        "csMin"
+      ],
+      "resumo": "Ter 'prioridade' significa que sua wave está empurrada e você pode sair da rota sem perder farm nem espaço, enquanto o oponente da rota não pode.",
+      "explicacao": "Antes de qualquer rotação (ir ajudar outra rota, contestar objetivo, invadir jungle), o jogador precisa avaliar se tem prioridade. Rotacionar sem prioridade geralmente significa doar farm e espaço de mapa de graça, e às vezes chegar tarde demais para ajudar de qualquer forma.",
+      "erro_comum": "Sair da rota para 'ajudar' assim que vê uma luta em outro lugar do mapa no minimapa, sem considerar se a própria wave está empurrada ou se dá tempo de chegar a tempo.",
+      "como_treinar": "Antes de cada rotação, pergunte: minha wave está empurrada agora? Eu chego a tempo de fazer diferença nessa luta? Se a resposta pra qualquer uma for não, geralmente vale mais a pena ficar e continuar farmando.",
+      "nivel": 3
+    },
+    {
+      "id": "macro_objetivos_trocados",
+      "titulo": "Trocar objetivos (não lutar onde o time inimigo é mais forte)",
+      "categoria": "tomada_de_decisao",
+      "aplicavel_a": [
+        "TOP",
+        "JUNGLE",
+        "MIDDLE",
+        "BOTTOM",
+        "UTILITY"
+      ],
+      "elo_relevante": [
+        "GOLD",
+        "PLATINUM",
+        "EMERALD",
+        "DIAMOND"
+      ],
+      "metricas_relacionadas": [
+        "deaths"
+      ],
+      "resumo": "Se o time inimigo está contestando um objetivo, muitas vezes a melhor jogada não é lutar por ele, e sim ir pegar outro objetivo em outro lugar do mapa (torre, dragão alternativo, camps de jungle).",
+      "explicacao": "Times de elo baixo tendem a lutar sempre pelo objetivo que está na tela, mesmo em desvantagem numérica ou de composição. Jogadores mais experientes leem a situação e 'trocam' — cedem esse objetivo específico em troca de valor equivalente ou maior em outro lugar do mapa, sem precisar arriscar uma luta perdida.",
+      "erro_comum": "Entrar em teamfight só porque 'o dragão está nascendo', mesmo estando em clara desvantagem numérica ou com ultimates fora.",
+      "como_treinar": "Antes de entrar em qualquer luta por objetivo, conte quantos inimigos estão visíveis e quantas ultimates o seu time tem disponíveis. Se estiver em desvantagem clara, considere conscientemente ir pegar valor em outro lugar do mapa.",
+      "nivel": 3
+    },
+    {
+      "id": "macro_power_spikes_itens",
+      "titulo": "Power spikes de itens e níveis",
+      "categoria": "planejamento",
+      "aplicavel_a": [
+        "TOP",
+        "JUNGLE",
+        "MIDDLE",
+        "BOTTOM",
+        "UTILITY"
+      ],
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM"
+      ],
+      "metricas_relacionadas": [
+        "kda",
+        "deaths"
+      ],
+      "resumo": "Cada campeão tem momentos específicos (certo item completo, certo nível de ultimate) em que fica muito mais forte — reconhecer os próprios spikes e os do adversário muda a agressividade correta a cada minuto da partida.",
+      "explicacao": "Um jogador que sabe, por exemplo, que fica muito mais forte assim que completa o primeiro item, ou que o adversário fica perigoso assim que atinge o nível 6, consegue planejar quando forçar e quando recuar. Ignorar isso costuma gerar mortes evitáveis logo depois que o oponente atinge um spike.",
+      "erro_comum": "Continuar jogando do mesmo jeito a partida inteira, sem ajustar a agressividade conforme os itens e níveis completados por si e pelo oponente.",
+      "como_treinar": "Depois de cada partida, identifique em que minuto você ou o oponente teve o maior spike de poder, e observe se as mortes da partida aconteceram logo depois de um spike do adversário que passou despercebido.",
+      "nivel": 1
+    },
+    {
+      "id": "macro_comportamento_pos_morte",
+      "titulo": "Decisões de mapa após morrer (respawn timer)",
+      "categoria": "tomada_de_decisao",
+      "aplicavel_a": [
+        "TOP",
+        "JUNGLE",
+        "MIDDLE",
+        "BOTTOM",
+        "UTILITY"
+      ],
+      "elo_relevante": [
+        "IRON",
+        "BRONZE",
+        "SILVER",
+        "GOLD"
+      ],
+      "metricas_relacionadas": [
+        "deaths",
+        "killPart"
+      ],
+      "resumo": "Quando um jogador do time inimigo morre, o time tem uma janela de tempo (o respawn timer dele) para pressionar o mapa com vantagem numérica.",
+      "explicacao": "Saber quanto tempo falta pro respawn de um inimigo que acabou de morrer ajuda a decidir se vale a pena forçar uma rotação, invadir a jungle inimiga, ou contestar um objetivo com segurança extra. Times que ignoram essa janela desperdiçam vantagens numéricas temporárias que poderiam render objetivos de graça.",
+      "erro_comum": "Não perceber quando o time tem vantagem numérica temporária (2 inimigos mortos ao mesmo tempo, por exemplo) e continuar jogando de forma passiva mesmo assim.",
+      "como_treinar": "Quando um inimigo morrer, tente estimar mentalmente quanto tempo falta pro respawn dele e pense em uma jogada de mapa que aproveite essa janela.",
+      "nivel": 2
+    },
+    {
+      "id": "macro_split_push",
+      "titulo": "Split push e criação de pressão lateral",
+      "categoria": "planejamento",
+      "aplicavel_a": [
+        "TOP",
+        "MIDDLE"
+      ],
+      "elo_relevante": [
+        "PLATINUM",
+        "EMERALD",
+        "DIAMOND"
+      ],
+      "metricas_relacionadas": [
+        "csMin"
+      ],
+      "resumo": "Manter um jogador forte pressionando uma rota lateral sozinho, forçando o time inimigo a decidir entre mandar gente pra conter ou perder estrutura.",
+      "explicacao": "Split push funciona melhor com campeões que ganham duelos individuais e têm boa mobilidade para escapar de ganks. O objetivo não é necessariamente derrubar a base sozinho, e sim criar um dilema constante: o time inimigo precisa gastar recursos pra conter o split push, o que abre espaço pro resto do time em outro lugar do mapa.",
+      "erro_comum": "Fazer split push sem visão suficiente ao redor, ficando vulnerável a ser pego isolado sem conseguir recuar a tempo.",
+      "como_treinar": "Ao fazer split push, mantenha sempre pelo menos uma ward colocada nos caminhos de rotação mais próximos, e saiba de cor o tempo de recall/teleport disponível como plano de fuga.",
+      "nivel": 4
+    },
+    {
+      "id": "macro_tilt_sequencia_derrotas",
+      "titulo": "Tilt: como uma sequência de derrota se alimenta sozinha",
+      "categoria": "mentalidade",
+      "aplicavel_a": [
+        "TOP",
+        "JUNGLE",
+        "MIDDLE",
+        "BOTTOM",
+        "UTILITY"
+      ],
+      "elo_relevante": [
+        "IRON",
+        "BRONZE",
+        "SILVER",
+        "GOLD",
+        "PLATINUM",
+        "EMERALD",
+        "DIAMOND",
+        "MASTER",
+        "GRANDMASTER",
+        "CHALLENGER"
+      ],
+      "metricas_relacionadas": [],
+      "resumo": "Uma derrota causada por fatores fora do seu controle (time abaixo do seu nível) gera uma frustração diferente, que piora sua própria performance na partida seguinte — e essa piora real é o que transforma azar em sequência.",
+      "explicacao": "No solo queue você controla só 1 de 5 jogadores do time — metade dos jogadores de qualquer elo estão abaixo da média daquele elo, então times desequilibrados acontecem mesmo jogando bem individualmente. O problema real começa depois: perder por algo fora do seu controle gera uma frustração mais corrosiva que perder por erro próprio, porque vem com sensação de impotência (\"tilt\"). Esse estado muda o próprio jogo na partida seguinte, geralmente de dois jeitos — jogar mais arriscado (forçar lutas ruins tentando compensar rápido) ou jogar mais apagado (perder a leitura de jogo sem perceber). A pessoa não percebe a mudança em si mesma, e por isso não consegue separar \"isso foi time ruim\" de \"isso fui eu jogando pior\" — é exatamente essa mistura que confunde o jogador.",
+      "erro_comum": "Continuar jogando partida atrás de partida tentando \"recuperar\" depois de uma sequência de derrota, sem perceber que o próprio desempenho já caiu por causa do tilt — isso alimenta a sequência em vez de quebrar ela.",
+      "como_treinar": "Regra simples com respaldo forte entre coaches: pare de jogar (ou faça uma pausa real, não só trocar de fila) depois de 2 derrotas seguidas. Não é força de vontade fraca — é reconhecer que o estado mental depois de 2 perdas já está comprometido o suficiente pra afetar a próxima partida.",
+      "nivel": 1
+    },
+    {
+      "id": "macro_vencer_antes_do_time_perder",
+      "titulo": "Construir uma vantagem grande demais pro time perder",
+      "categoria": "estrategia_geral",
+      "aplicavel_a": [
+        "TOP",
+        "JUNGLE",
+        "MIDDLE",
+        "BOTTOM",
+        "UTILITY"
+      ],
+      "elo_relevante": [
+        "IRON",
+        "BRONZE",
+        "SILVER",
+        "GOLD",
+        "PLATINUM",
+        "EMERALD",
+        "DIAMOND"
+      ],
+      "metricas_relacionadas": [],
+      "resumo": "No solo queue você só controla 1 de 5 jogadores — por isso, priorizar ouro que beneficia o TIME inteiro (placas de torre, primeiro dragão, arauto) cedo é mais confiável do que esperar as outras 4 rotas vencerem sozinhas.",
+      "explicacao": "Em qualquer elo, metade dos jogadores estão abaixo da média daquele elo — times desequilibrados acontecem por variância normal, não por você jogar mal. A resposta não é depender de 4 pessoas aleatórias ganharem a rota delas, é buscar fontes de ouro que valem pro time inteiro assim que ficam disponíveis: placas de torre (valem ouro até por volta dos 14 minutos), primeiro dragão, e Arauto pra abrir uma torre. Ouro cedo pesa proporcionalmente mais que ouro tarde — uma vantagem de 1000 de ouro aos 10 minutos muda o jogo mais que a mesma vantagem aos 25. Cada objetivo de time fechado cedo aumenta a margem de erro que o time consegue absorver depois, inclusive de rotas que estão perdendo.",
+      "erro_comum": "Focar só em vencer a própria rota individualmente e ignorar objetivos de time disponíveis (torre já derretendo, dragão livre) porque \"não é da minha rota\" — isso desperdiça justamente o tipo de vantagem que compensa uma rota companheira mais fraca.",
+      "como_treinar": "Depois de vencer uma troca ou matar alguém, pergunte: \"qual objetivo de TIME está disponível agora?\" antes de voltar a farmar — torre, dragão ou visão de rio pro próximo objetivo. Praticar essa pergunta como hábito, não só quando lembrar.",
+      "nivel": 3
+    }
+  ]
+}

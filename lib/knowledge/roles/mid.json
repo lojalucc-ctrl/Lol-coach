@@ -1,0 +1,81 @@
+{
+  "versao": "2026-08",
+  "rota": "MIDDLE",
+  "conceitos": [
+    {
+      "id": "mid_roaming",
+      "titulo": "Roaming (sair da lane para impactar outras rotas)",
+      "categoria": "planejamento",
+      "elo_relevante": [
+        "SILVER",
+        "GOLD",
+        "PLATINUM"
+      ],
+      "metricas_relacionadas": [
+        "killPart",
+        "csMin"
+      ],
+      "resumo": "Mid lane é a rota mais central do mapa, o que facilita rotacionar para ajudar top, jungle ou bot quando há prioridade de wave.",
+      "explicacao": "O midlaner que aproveita bem a proximidade central do mapa consegue transformar prioridade de lane em impacto em outras rotas, criando vantagens em cadeia pelo mapa inteiro. Isso exige, no entanto, ter prioridade de wave antes de sair (ver conceito de prioridade em macro.json).",
+      "erro_comum": "Fazer roam sem prioridade de wave, perdendo farm e ainda chegando tarde para ajudar na rota alvo.",
+      "como_treinar": "Antes de cada roam, confirme que sua wave está empurrada e calcule quanto tempo leva para ir e voltar sem perder mais de uma wave de CS.",
+      "nivel": 3
+    },
+    {
+      "id": "mid_pressao_de_visao_rio",
+      "titulo": "Controle de visão no rio",
+      "categoria": "visao",
+      "elo_relevante": [
+        "BRONZE",
+        "SILVER",
+        "GOLD"
+      ],
+      "metricas_relacionadas": [
+        "vision",
+        "deaths"
+      ],
+      "resumo": "Como a mid lane conecta ao rio dos dois lados, o midlaner tem responsabilidade extra de manter visão ali para evitar ganks e antecipar rotações do jungler adversário.",
+      "explicacao": "Um midlaner sem visão no rio fica cego para ganks vindos de qualquer lado, e também perde a chance de antecipar quando o próprio jungler pode fazer uma jogada segura.",
+      "erro_comum": "Colocar visão só dentro da própria lane, ignorando os arbustos de rio que dão a real informação de perigo.",
+      "como_treinar": "Priorize colocar pelo menos uma ward de rio a cada recall, além das wards de lane.",
+      "nivel": 2
+    },
+    {
+      "id": "mid_1v9_potencial",
+      "titulo": "Potencial de 1v9 (carregar sozinho)",
+      "categoria": "identidade_da_rota",
+      "elo_relevante": [
+        "GOLD",
+        "PLATINUM",
+        "EMERALD"
+      ],
+      "metricas_relacionadas": [
+        "kda",
+        "killPart"
+      ],
+      "resumo": "Muitos campeões de mid são desenhados para escalar e virar a principal fonte de dano do time no mid/late game.",
+      "explicacao": "Reconhecer quando o próprio campeão atingiu esse ponto de escala (itens completos, nível alto) muda a forma de jogar teamfight: de suporte de dano em área para o foco principal do dano do time, com posicionamento mais cuidadoso.",
+      "erro_comum": "Continuar jogando de forma tímida em teamfight mesmo depois de já ter os itens e o nível necessários para carregar a luta.",
+      "como_treinar": "Avalie a cada teamfight se você é a maior fonte de dano potencial do seu time nesse momento da partida — se for, ajuste o posicionamento para maximizar dano com segurança.",
+      "nivel": 1
+    },
+    {
+      "id": "mid_controle_de_mapa_pos_15min",
+      "titulo": "Usar a posição central do mid pra controlar o mapa no late game",
+      "categoria": "planejamento",
+      "nivel": 4,
+      "elo_relevante": [
+        "PLATINUM",
+        "EMERALD",
+        "DIAMOND"
+      ],
+      "metricas_relacionadas": [
+        "vision"
+      ],
+      "resumo": "Depois dos 15 minutos, a rota do mid vira o ponto de apoio mais rápido pra qualquer lado do mapa — usar essa posição pra ameaçar objetivos dos dois lados ao mesmo tempo é uma vantagem estrutural única dessa rota.",
+      "explicacao": "Nenhuma outra rota chega tão rápido tanto no Barão quanto no Dragão quanto o mid. No late game, isso significa que ficar posicionado perto do meio do mapa (em vez de recuar pra base ou empurrar sozinho) mantém pressão sobre o time inimigo em ambos objetivos ao mesmo tempo, forçando decisões difíceis pra eles.",
+      "erro_comum": "Continuar jogando o late game do jeito que jogava o early — só empurrando a própria wave — sem aproveitar a posição central pra ameaçar objetivo.",
+      "como_treinar": "Depois dos 15 minutos, ao decidir onde ficar no mapa, pergunte: essa posição ameaça algum objetivo dos dois lados? Se não, considere se vale mais recuar pro meio do mapa."
+    }
+  ]
+}

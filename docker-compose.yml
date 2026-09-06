@@ -1,0 +1,26 @@
+# Ambiente de DESENVOLVIMENTO — hot reload, código montado como volume.
+# Para produção, use o Dockerfile diretamente (docker build), não este arquivo.
+#
+# Comandos principais (ver README.md para a lista completa):
+#   docker compose up            → sobe o painel em http://localhost:3000
+#   docker compose up --build     → força reinstalar dependências
+#   docker compose exec app npm test   → roda a suíte de testes dentro do container
+#   docker compose down            → para e remove o container
+
+services:
+  app:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - next_cache:/app/.next
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    command: sh -c "npm install && npm run dev"
+
+volumes:
+  node_modules:
+  next_cache:
