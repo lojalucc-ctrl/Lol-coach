@@ -13,6 +13,7 @@ import { verifyCsrf } from "../../../lib/csrf";
 import { checkFixedWindowLimit } from "../../../lib/rateLimiter";
 import { askPregameAnalysis, AskCoachError, type PregamePromptInput } from "../../../lib/coachAI";
 import { getChampionReference, getChampionReferencesBulk, getMatchupNote } from "../../../lib/championReferenceRepository";
+import { detectCompositionGaps } from "../../../lib/compositionAnalysis";
 import { getSupabaseAdmin } from "../../../lib/supabaseAdmin";
 import type { Role } from "../../../lib/types";
 
@@ -44,7 +45,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(429).json({ error: `Limite diário de análises de partida atingido. Tente de novo em ~${horas}h.` });
   }
 
-  const { myChampion, myRole, enemyChampions, enemyLaneOpponent } = req.body ?? {};
+  const { myChampion, myRole, enemyChampions, enemyLaneOpponent, allyChampions } = req.body ?? {};
   if (typeof myChampion !== "string" || !myChampion) {
     return res.status(400).json({ error: "myChampion é obrigatório." });
   }
@@ -76,6 +77,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const { analysis, model, inputTokens, outputTokens, custoUsdEstimado } = await askPregameAnalysis(promptInput);
 
+    // Análise de composição — regra simples, SEM IA (pedido do usuário:
+    // barato e rápido, já que o dado já existe). Time inteiro = eu +
+    // meus 4 aliados (allyChampions, opcional — se o app de desktop não
+    // mandar, a análise usa só meu campeão, menos precisa mas não quebra).
+    let compositionGaps: ReturnType<typeof detectCompositionGaps> = [];
+    if (Array.isArray(allyChampions) && allyChampions.every((c) => typeof c === "string")) {
+      const meuTimeCompleto = [myChampion, ...allyChampions];
+      const refsMap = await getChampionReferencesBulk(meuTimeCompleto);
+      compositionGaps = detectCompositionGaps(meuTimeCompleto.map((c) => refsMap.get(c) ?? null));
+    }
+
     const client = getSupabaseAdmin();
     const { error: insertError } = await client.from("coach_sessions").insert({
       usuario_id: session.userId,
@@ -90,7 +102,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       console.error("Falha ao gravar coach_sessions (pré-jogo):", insertError.message ?? insertError);
     }
 
-    return res.status(200).json({ analysis });
+    return res.status(200).json({ analysis, compositionGaps });
   } catch (err) {
     if (err instanceof AskCoachError) {
       return res.status(err.status).json({ error: err.message });

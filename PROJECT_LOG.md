@@ -3226,3 +3226,85 @@ Sempre que uma rodada de edição terminar, reempacotar e entregar o zip
 ANTES de considerar aquele trabalho "pronto" — trabalho só no
 filesystem do sandbox, sem passar por `present_files`, não sobrevive
 entre tarefas.
+
+## 4 FRENTES NOVAS: COMPOSIÇÃO, COUNTER NA SELEÇÃO, VOZ REAL, BUILD DESATIVADA (06/09/2026)
+
+Usuário pediu, nessa ordem: detecção de buraco de composição (barato,
+sem IA), sugestão de counter durante a seleção de campeões, voz de
+verdade via Edge-TTS (não mais áudio pré-gravado), e desativar
+temporariamente a exibição de build/runa no card de pré-jogo.
+
+### 1. Detecção de buraco de composição (site) — SEM IA, como pedido
+`lib/compositionAnalysis.ts` (novo): regra pura, usa `tipoDano`/`classe`
+de cada campeão (já importados da planilha) — verifica se o time tem
+dano físico E mágico, e se tem frontline. `pages/api/coach/pregame.ts`
+ganhou um novo campo no corpo (`allyChampions`) e devolve
+`compositionGaps` na resposta, calculado à parte da chamada de IA (zero
+custo de token extra). Testado manualmente: time 100% físico acusa
+falta de mágico, time com lutador não acusa falta de frontline, time
+sem nenhuma referência cadastrada não quebra nem dá falso positivo.
+
+### 2. Sugestão de counter na seleção (site + desktop) — também sem IA
+`pages/api/coach/counters.ts` (novo endpoint): consulta direta em
+`champion_matchup_notes` (dado real da planilha) por "quem tem matchup
+favorável contra X", filtra por rota quando possível. Sem custo de IA,
+rate limit bem mais generoso (200/dia) que os endpoints que usam
+Anthropic.
+
+`gameStateWatcher.ts::checkChampSelect` reescrito — antes só disparava
+o pré-jogo depois que os 5 travavam; agora dispara um pedido de counter
+a CADA pick individual do adversário, assim que ele trava (não espera
+os outros 4), como pedido explicitamente pelo usuário. Rastreado por
+`championId` num Set, pra não repetir o mesmo pedido.
+
+### 3. Voz real via Edge-TTS — reconstrução completa do sistema de áudio
+Decisão importante: o sistema anterior (30 frases fixas pré-gravadas)
+não fazia sentido pra esta fase — as respostas da IA (pré-jogo,
+check-in) são DINÂMICAS, geradas na hora, nunca poderiam ter um áudio
+fixo. Trocado por síntese de voz em tempo real.
+
+Pesquisado antes de implementar: `edge-tts-universal` (pacote npm,
+atualizado com frequência, feito pra Node.js) — usa o serviço de "Ler
+em voz alta" do Microsoft Edge, gratuito, sem chave de API. **Mesma
+categoria de honestidade que já aplicamos pra LCU**: não é uma API
+oficial documentada, é engenharia reversa amplamente usada pela
+comunidade — funciona bem, mas pode mudar sem aviso.
+
+Confirmado por pesquisa: `pt-BR-FranciscaNeural` e `pt-BR-AntonioNeural`
+são vozes reais e estáveis da Microsoft (voz padrão configurada:
+Francisca).
+
+`src/main/ttsService.ts` (novo): sintetiza qualquer texto em áudio,
+salva num arquivo temporário, devolve o caminho (ou `null` se falhar —
+nunca trava o resto do app). `extractSpeakableText()` sabe extrair o
+texto "falável" de cada tipo de evento (inclusive os novos: composição,
+counter).
+
+Arquitetura importante: texto e voz ficam DESACOPLADOS — o texto
+aparece na hora (via `game-state-event`, como sempre), a voz é
+sintetizada em paralelo (leva 1-2s) e chega depois por um canal
+separado (`play-tts-audio`) — evita que o overlay pareça travado
+esperando a síntese terminar. `overlay.js` reescrito: removido todo o
+sistema antigo de áudio por ID de arquivo (`playAudioTip`/
+`playAudioOnly`/pasta `assets/audio/`), `AUDIO_CATALOG.md` marcado como
+obsoleto (não precisa mais gravar nada manualmente).
+
+### 4. Build/runa desativada temporariamente
+`index.html` do overlay: elementos comentados (fácil reativar depois,
+só descomentar 2 linhas). `overlay.js` ajustado pra não quebrar
+procurando um elemento que não existe mais (checagem defensiva).
+
+### Validação
+L�gica de composição testada manualmente com 3 cenários (time
+desbalanceado, balanceado, sem dado). `tsc --noEmit` real rodado de
+novo (57 linhas de erro bruto, todas filtradas como esperado — incluindo
+`edge-tts-universal`, que não está instalado neste sandbox). `node
+--check` no overlay.js reescrito.
+
+### O que o usuário precisa fazer
+1. Rodar `npm install edge-tts-universal` na pasta do desktop (dependência nova).
+2. Atualizar os arquivos dos dois projetos.
+3. Testar: voz deve tocar automaticamente ao trocar o modo pra "áudio"
+   ou "os dois" no painel — não precisa gravar nada.
+4. Testar a seleção de campeões: counter deve aparecer assim que CADA
+   adversário travar o pick dele, não só no fim.
